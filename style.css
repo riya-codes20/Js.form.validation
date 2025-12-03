@@ -1,0 +1,144 @@
+/* Professional Blue Theme — style.css */
+
+/* Palette */
+:root{
+  --bg-1: #f4f8fb;
+  --card-bg: #ffffff;
+  --primary: #0b66d0; /* main blue */
+  --muted: #6c757d;
+  --success: #198754;
+  --danger: #dc3545;
+  --input-border: #d8e6f9;
+  --shadow: rgba(11,102,208,0.12);
+}
+
+/* Page background gradient */
+body { margin:0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background: linear-gradient(180deg, #eef6ff 0%, #f8fbff 100%); }
+
+/* Card */
+.form-card {
+  width: 420px;
+  border: none;
+  background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(248,252,255,0.96));
+  border-radius: 12px;
+  backdrop-filter: blur(6px);
+}
+
+/* Brand heading */
+.brand { color: var(--primary); font-weight: 700; letter-spacing: -0.2px; }
+
+/* Input styling */
+.input-field {
+  border: 1px solid var(--input-border);
+  border-radius: 10px;
+  padding-right: 48px; /* room for icon */
+  transition: box-shadow .22s ease, border-color .18s ease, transform .12s ease;
+  height: 46px;
+  background: #fff;
+}
+
+/* Icon slot on right */
+.form-group { margin-bottom: 1.1rem; }
+.icon-slot{
+  position: absolute;
+  right: 12px;
+  top: 37px;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .18s ease, transform .18s ease;
+}
+
+/* feedback text */
+.form-feedback{
+  color: var(--danger);
+  font-size: 0.85rem;
+  margin-top: 6px;
+  min-height: 1.05em;
+}
+
+/* VALID state */
+.input-valid {
+  box-shadow: 0 6px 18px -10px rgba(11,102,208,0.18);
+  border-color: rgba(11,102,208,0.6);
+  transform: translateY(-1px);
+}
+.input-valid + .icon-slot, .input-valid ~ .icon-slot { opacity: 1; transform: translateY(-50%) scale(1); }
+
+/* INVALID state */
+.input-invalid {
+  border-color: var(--danger);
+  animation: pop .12s ease;
+}
+.input-invalid + .icon-slot, .input-invalid ~ .icon-slot { opacity: 1; transform: translateY(-50%) scale(1); }
+
+/* Icon styles (SVG containers) */
+.icon-slot svg { width: 22px; height: 22px; display:block; }
+
+/* success check animation */
+.checkmark {
+  stroke: var(--success);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  stroke-dasharray: 28;
+  stroke-dashoffset: 28;
+  animation: drawCheck .35s ease forwards;
+}
+@keyframes drawCheck {
+  to { stroke-dashoffset: 0; }
+}
+
+/* error cross animation (shake) */
+.cross {
+  stroke: var(--danger);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  transform-origin: center;
+  animation: crossIn .18s ease;
+}
+@keyframes crossIn { from { transform: scale(0.7) rotate(-10deg); opacity:0 } to { transform: scale(1) rotate(0); opacity:1 } }
+
+/* shake for invalid input wrapper */
+.shake {
+  animation: shakeX .35s ease;
+}
+@keyframes shakeX {
+  10%, 90% { transform: translateX(-1px); }
+  20%, 80% { transform: translateX(2px); }
+  30%, 50%, 70% { transform: translateX(-4px); }
+  40%, 60% { transform: translateX(4px); }
+}
+
+/* subtle hover/focus */
+.input-field:focus {
+  outline: none;
+  box-shadow: 0 6px 18px -12px rgba(11,102,208,0.18);
+  border-color: rgba(11,102,208,0.5);
+}
+
+/* button */
+.btn-primary {
+  background: linear-gradient(90deg, var(--primary), #0a58ca);
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-weight: 600;
+}
+
+/* success alert */
+#formSuccess { border-radius: 8px; }
+
+/* responsive */
+@media (max-width: 480px) {
+  .form-card { width: 94%; padding: 1rem; }
+  .icon-slot { right: 10px; top: 38px; }
+}

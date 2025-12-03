@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Form Validation — Professional Blue</title>
+
+  <!-- Bootstrap (only for grid/utility classes) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="min-vh-100 d-flex align-items-center justify-content-center bg-gradient">
+    <section class="card form-card p-4 shadow-lg">
+      <div class="card-body">
+        <h1 class="h4 mb-3 text-primary brand">Sign Up</h1>
+        <p class="text-muted small mb-4">Secure signup — we validate every field to keep bots away.</p>
+
+        <!-- Form: note onsubmit returns boolean from JS -->
+        <form id="signupForm" novalidate>
+          
+          <!-- Full name -->
+          <div class="mb-3 form-group position-relative">
+            <label for="fullName" class="form-label">Full Name</label>
+            <input type="text" id="fullName" class="form-control input-field" aria-describedby="nameHelp" />
+            <!-- icon container -->
+            <span class="icon-slot" aria-hidden="true"></span>
+            <div class="form-feedback" id="nameError" aria-live="polite"></div>
+          </div>
+
+          <!-- Email -->
+          <div class="mb-3 form-group position-relative">
+            <label for="email" class="form-label">Email ID</label>
+            <input type="email" id="email" class="form-control input-field" aria-describedby="emailHelp" />
+            <span class="icon-slot" aria-hidden="true"></span>
+            <div class="form-feedback" id="emailError" aria-live="polite"></div>
+          </div>
+
+          <!-- Phone -->
+          <div class="mb-3 form-group position-relative">
+            <label for="phone" class="form-label">Phone Number</label>
+            <input type="tel" id="phone" class="form-control input-field" aria-describedby="phoneHelp" maxlength="10" />
+            <span class="icon-slot" aria-hidden="true"></span>
+            <div class="form-feedback" id="phoneError" aria-live="polite"></div>
+          </div>
+
+          <!-- Password -->
+          <div class="mb-3 form-group position-relative">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" id="password" class="form-control input-field" aria-describedby="passwordHelp" />
+            <span class="icon-slot" aria-hidden="true"></span>
+            <div class="form-feedback" id="passwordError" aria-live="polite"></div>
+            <div class="form-text small mt-1">Min 8 chars. Must NOT be "password" or your name.</div>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="mb-3 form-group position-relative">
+            <label for="confirmPassword" class="form-label">Confirm Password</label>
+            <input type="password" id="confirmPassword" class="form-control input-field" />
+            <span class="icon-slot" aria-hidden="true"></span>
+            <div class="form-feedback" id="confirmPasswordError" aria-live="polite"></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 mt-3">Register</button>
+        </form>
+
+        <div id="formSuccess" class="alert alert-success mt-3 d-none" role="status">
+          ✅ Registration validated locally. (Demo: form will not actually submit.)
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- JS -->
+  <script src="script.js"></script>
+</body>
+</html>
